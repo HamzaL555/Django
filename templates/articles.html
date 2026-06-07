@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}Məqalələr{% endblock %}
+
+{% block content %}
+<h2>Məqalələr</h2>
+
+{% if articles %}
+    <ul>
+    {% for article in articles %}
+        <li>{{ article.author }}</li>
+        <li><a href="{% url 'article-detail' article.id %}">{{ article.title }}</a></li>
+        <li>{{ article.content }}</li>
+        <li>{{ article.created_date }}</li>
+        <br> <hr>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p style="color:red;">Hələki heç bir məqalə əlavə olunmayıb.</p>
+{% endif %}
+{% endblock %}

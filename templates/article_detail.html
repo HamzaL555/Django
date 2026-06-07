@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<h2>Məqalə:</h2>
+<ul>
+    <li>{{ article.author }}</li>
+    <li>{{ article.title }}</li>
+    <li>{{ article.content }}</li>
+    <li>{{ article.created_date }}</li>
+    {% if article.image %}
+    <li>
+        <img style="width: 200px; height:200px" src="{{ article.image.url }}" alt="{{ article.title }}">
+    </li>
+    {% endif %}
+</ul>
+<hr>
+<h3>Şərhlər:</h3>
+{% if article.comments.all %}
+    <ul>
+        {% for comment in article.comments.all %}
+            <li>
+                <strong>{{ comment.comment_author }}</strong>: {{ comment.comment_content }} <em>({{ comment.comment_date }})</em>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Bu məqaləyə hələ heç bir şərh yazılmayıb.</p>
+{% endif %}
+{% endblock %}
